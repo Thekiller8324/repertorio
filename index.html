@@ -25,6 +25,7 @@ main{max-width:860px;margin:0 auto;padding:1.2rem max(4vw,14px)}
 .row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 button,.btn{font:inherit;font-weight:700;min-height:2.75rem;padding:.45rem 1rem;border-radius:.7rem;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+a.btn{text-decoration:none}
 button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 button.ghost{border-color:var(--line)}
 button.ico{min-width:2.75rem;padding:.3rem .55rem}
@@ -206,12 +207,13 @@ function ask(msg,ok,fn){const d=$('#dlg');
 
 function songsView(){
   return `<div class="row"><h2 class="sp">Canciones (${S.songs.length})</h2><button class="pri" data-act="newSong">+ Nueva canción</button></div>
+  ${(m=>m?`<div class="card" style="margin-bottom:.9rem"><div class="sp"><b>${m} ${m===1?'canción sin letra':'canciones sin letra'}</b><div class="sub">Te llevo una por una para pegar su letra.</div></div><button class="pri" data-act="fillLyr">Llenar letras</button></div>`:'')(S.songs.filter(s=>!(s.lyrics||'').trim()).length)}
   <input id="sq" placeholder="Buscar por título o artista…" style="margin-bottom:.9rem">
   <ul class="list" id="slist">${songRows('')}</ul>`}
 function songRows(q){
   const r=S.songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.title.localeCompare(b.title));
   return r.map(s=>`<li class="card"><div class="sp tap" style="cursor:pointer" data-edit="${esc(s.id)}"><div class="ttl">${esc(s.title)}</div>
-  <div class="sub">${esc(s.artist||'')}${s.key?' · Tono '+esc(s.key):''}</div></div>
+  <div class="sub">${esc(s.artist||'')}${s.key?' · Tono '+esc(s.key):''}${(s.lyrics||'').trim()?'':' <b style="color:var(--acc)">· sin letra</b>'}</div></div>
   <button class="ghost" data-solo="${esc(s.id)}">▶ Ver letra</button></li>`).join('')||'<div class="empty">No hay canciones todavía.</div>'}
 function songForm(s){
   s=s||{title:'',artist:'',key:'',notes:'',lyrics:'',secs:4};
@@ -221,11 +223,14 @@ function songForm(s){
   <div class="grid2"><div><label for="a">Artista</label><input id="a" name="artist" value="${esc(s.artist)}"></div>
   <div><label for="k">Tono</label><input id="k" name="key" value="${esc(s.key)}" placeholder="Ej. Sol, La menor"></div></div>
   <label for="n">Notas para el grupo</label><input id="n" name="notes" value="${esc(s.notes)}">
-  <label for="l">Letra</label><p class="hint">Una línea por renglón. Deja un renglón vacío entre estrofas.</p>
+  <label for="l">Letra</label>
+  <div class="row" style="margin-bottom:.5rem"><a class="btn" data-act="findLyr" href="#" target="_blank" rel="noopener">1. Buscar letra en internet</a><button type="button" class="pri" data-act="pasteLyr">2. Pegar letra</button></div>
+  <p class="hint">Copia la letra en la página que se abre y regresa a tocar “Pegar letra”. Una línea por renglón; deja un renglón vacío entre estrofas.</p>
   <textarea id="l" name="lyrics">${esc(s.lyrics)}</textarea>
   <label for="sec">Segundos por línea en modo Auto</label><input id="sec" name="secs" type="number" min="1" max="30" step="0.5" value="${esc(s.secs||4)}">
   ${s.times?'<p class="hint">Esta canción tiene tiempos grabados; el modo Auto los usa.</p>':''}
-  <div class="row" style="margin-top:1.3rem"><button class="pri" type="submit" style="flex:1">Guardar</button>
+  <div class="row" style="margin-top:1.3rem"><button class="pri" type="submit" style="flex:1 1 8rem">Guardar</button>
+  ${S.songs.some(x=>x.id!==s.id&&!(x.lyrics||'').trim())?'<button type="button" class="ghost" data-act="nextLyr" style="flex:1 1 14rem">Guardar y siguiente sin letra →</button>':''}
   ${s.id?`<button type="button" class="ghost" data-delsong="${esc(s.id)}">Borrar</button>`:''}</div></form>`}
 
 function settingsView(){
@@ -291,6 +296,12 @@ V.addEventListener('click',x=>{
     case 'copy':navigator.clipboard.writeText(backupText()).then(()=>toast('Respaldo copiado. Pégalo en un mensaje o nota.'),()=>{$('#imt').value=backupText();toast('Cópialo del cuadro de texto')});break;
     case 'import':importData($('#imt').value);break;
     case 'group':loadGroup(false);break;
+    case 'fillLyr':{const n=S.songs.find(x=>!(x.lyrics||'').trim());if(n)go('songs',n.id);break}
+    case 'findLyr':{const f=$('#sf');t.href='https://www.google.com/search?q='+encodeURIComponent('letra '+f.title.value+' '+f.artist.value);break}
+    case 'pasteLyr':{const hint=()=>{$('#l').focus();toast('Mantén presionado el cuadro de letra y elige Pegar')};
+      const put=txt=>{txt=(txt||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();if(!txt)return toast('No hay nada copiado');$('#l').value=txt;if(saveForm())toast('Letra guardada')};
+      if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(put,hint);else hint();break}
+    case 'nextLyr':{const s=saveForm();if(!s)break;const n=nextNoLyr(s.id);if(n){go('songs',n.id);toast('Guardada. Sigue: '+n.title)}else{go('songs');toast('¡Todas las canciones tienen letra!')}break}
     case 'clear':ask('¿Borrar TODAS las canciones y eventos? Haz un respaldo antes si lo necesitas.','Borrar todo',()=>{S={band:S.band,ui:S.ui,lyr:S.lyr,songs:[],events:[],sampleNote:false};save();go('events')});break;
   }
 });
@@ -300,11 +311,13 @@ V.addEventListener('input',x=>{
   if(x.target.id==='bn'){S.band=x.target.value;save();applyUI()}
 });
 V.addEventListener('change',x=>{if(x.target.id==='imf'&&x.target.files[0]){x.target.files[0].text().then(importData)}});
-V.addEventListener('submit',x=>{if(x.target.id!=='sf')return;x.preventDefault();
-  const fd=Object.fromEntries(new FormData(x.target));fd.secs=Math.max(1,+fd.secs||4);
+function saveForm(){const f=$('#sf');if(!f.title.value.trim()){toast('Ponle título a la canción');f.title.focus();return null}
+  const fd=Object.fromEntries(new FormData(f));fd.secs=Math.max(1,+fd.secs||4);
   let s=sub==='new'?null:song(sub);
-  if(s){if(s.lyrics!==fd.lyrics)delete s.times;Object.assign(s,fd)}else{s={id:uid(),...fd};S.songs.push(s)}
-  S.sampleNote=S.sampleNote&&S.songs.length<=3;save();go('songs');toast('Canción guardada')});
+  if(s){if(s.lyrics!==fd.lyrics)delete s.times;Object.assign(s,fd)}else{s={id:uid(),...fd};S.songs.push(s);sub=s.id}
+  S.sampleNote=S.sampleNote&&S.songs.length<=3;save();return s}
+function nextNoLyr(after){const i=S.songs.findIndex(x=>x.id===after);return S.songs.slice(i+1).concat(S.songs.slice(0,i+1)).find(x=>x.id!==after&&!(x.lyrics||'').trim())}
+V.addEventListener('submit',x=>{if(x.target.id!=='sf')return;x.preventDefault();if(saveForm()){go('songs');toast('Canción guardada')}});
 
 let P=null,wl=null;
 async function lockScreen(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
