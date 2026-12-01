@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b3123a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Repertorio del grupo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ui:1;
+--bg:light-dark(#ffffff,#131015);--ink:light-dark(#151316,#f5f1ee);--mut:light-dark(#57505a,#bdb4bc);
+--line:light-dark(#d9d2d8,#3b343d);--card:light-dark(#f7f2f4,#1e1a21);--acc:light-dark(#b3123a,#ff6283);--accInk:light-dark(#fff,#1a0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(18px * var(--ui))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:5.5rem}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+header{background:var(--acc);color:var(--accInk);padding:1rem max(5vw,16px) 1.1rem}
+header h1{font-size:1.9rem}header p{margin:.15rem 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:1.2rem max(4vw,14px)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+button,.btn{font:inherit;font-weight:700;min-height:2.75rem;padding:.45rem 1rem;border-radius:.7rem;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.ghost{border-color:var(--line)}
+button.ico{min-width:2.75rem;padding:.3rem .55rem}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:max(16px,1rem);width:100%;padding:.6rem .7rem;border:2px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--ink)}
+textarea{min-height:16rem;line-height:1.5}
+label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+.hint{color:var(--mut);font-size:.88rem;margin:.3rem 0}
+h2{font-size:1.5rem;margin:.4rem 0 .9rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .6rem;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.card{background:var(--card);border-radius:.9rem;padding:.8rem .9rem;display:flex;gap:.9rem;align-items:center}
+.card.tap{cursor:pointer;border:2px solid transparent}.card.tap:hover{border-color:var(--line)}
+.date{flex:none;width:4.2rem;text-align:center;border-right:2px solid var(--line);padding-right:.7rem}
+.date b{display:block;font-size:2rem;line-height:1}.date span{font-size:.85rem;color:var(--mut);text-transform:capitalize}
+.ttl{font-weight:700;font-size:1.1rem}.sub{color:var(--mut);font-size:.9rem}
+.card.set{flex-wrap:wrap}.card.set .sp{flex:1 1 9rem}.acts{display:flex;gap:.45rem;margin-left:auto}
+.num{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .8rem}
+.empty{border:2px dashed var(--line);border-radius:1rem;padding:1.6rem;text-align:center;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:2px solid var(--line);padding:.4rem max(2vw,6px) calc(.4rem + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;border-radius:.7rem;flex-direction:column;gap:0;font-size:.9rem;min-height:3.4rem}
+nav button svg{width:1.5rem;height:1.5rem}
+nav button.on{background:var(--acc);color:var(--accInk)}
+dialog{border:0;border-radius:1rem;padding:1.2rem;width:min(560px,94vw);max-height:86vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+#toast{position:fixed;left:50%;bottom:6.5rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:.7rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.sample{font-size:.85rem;color:var(--mut);margin-top:1rem}
+#stage{position:fixed;inset:0;background:#000;color:#fff;z-index:20;display:none;flex-direction:column;--lyr:44px}
+#stage.open{display:flex}
+#stage button{background:#1b1b1b;color:#fff;border-color:#444;min-height:3.2rem;font-size:1.05rem}
+#stage button.on{background:#ffe14d;color:#000;border-color:#ffe14d}
+#stage button.rec{background:#e0123d;border-color:#e0123d}
+.sbar{display:flex;gap:.5rem;align-items:center;padding:.55rem .7rem;background:#0d0d0d;flex-wrap:wrap}
+.sbar .info{flex:1 1 10rem;line-height:1.2}
+.sbar .info b{font-size:1.15rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar .info span{color:#bbb;font-size:.9rem}
+#lyr{flex:1 1 0;min-height:0;overflow-y:auto;padding:0 max(5vw,16px);cursor:pointer;-webkit-user-select:none;user-select:none}
+#lyr::before{content:'';display:block;height:25vh}#lyr::after{content:'';display:block;height:45vh}
+#lyr p{margin:0 0 .35em;font-size:var(--lyr);line-height:1.22;font-weight:700;color:#8a8a8a;transition:color .2s,transform .2s;transform-origin:left center}
+#lyr p.gap{height:.6em}
+#lyr p.past{color:#555}
+#lyr p.cur{color:#ffe14d;transform:scale(1.06)}
+#lyr.plain p{color:#fff}
+.sbot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#0d0d0d}
+#nextUp{color:#bbb;text-align:center;font-size:.95rem;padding:.2rem;background:#0d0d0d}
+#recHint{display:none;background:#e0123d;color:#fff;text-align:center;font-weight:700;padding:.4rem}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}header h1{font-size:1.6rem}.sbar .info{flex-basis:100%;order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1 id="bandName">Repertorio</h1><p id="bandSub">Eventos, canciones y letras</p></header>
+<main id="view"></main>
+<nav>
+ <button data-tab="events" aria-label="Eventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</button>
+ <button data-tab="songs" aria-label="Canciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Canciones</button>
+ <button data-tab="settings" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ajustes</button>
+</nav>
+
+<div id="stage" role="dialog" aria-label="Letra en escenario">
+ <div class="sbar">
+  <button id="sClose" aria-label="Salir">✕ Salir</button>
+  <div class="info"><b id="sTitle"></b><span id="sMeta"></span></div>
+  <button class="ico" id="sMinus" aria-label="Letra más chica">A−</button>
+  <button class="ico" id="sPlus" aria-label="Letra más grande">A+</button>
+  <button id="sAuto">▶ Auto</button>
+  <button class="ico" id="sSlow" aria-label="Más lento">−</button>
+  <button class="ico" id="sFast" aria-label="Más rápido">+</button>
+  <button id="sRec">● Grabar</button>
+ </div>
+ <div id="recHint">Grabando: toca la pantalla justo cuando empiece cada línea</div>
+ <div id="lyr"></div>
+ <div id="nextUp"></div>
+ <div class="sbot">
+  <button id="sPrevSong">⏮ Canción</button>
+  <button id="sUp" aria-label="Línea anterior">▲ Línea</button>
+  <button id="sDown" aria-label="Línea siguiente">▼ Línea</button>
+  <button id="sNextSong">Canción ⏭</button>
+ </div>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const K='repertorio.v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const localISO=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+function seed(){
+  const d=new Date();d.setDate(d.getDate()+12);
+  const s1={id:uid(),title:'Luna de agosto',artist:'Ejemplo',key:'Sol',secs:4,notes:'Entrada suave, solo guitarra',
+    lyrics:'Bajo la luna de agosto\nte vi bailar junto al mar\nla noche olía a canela\ny no te quise soltar\n\nAy luna, luna de agosto\nno te me vayas a ir\nque esta noche es nuestra noche\ny yo la quiero vivir'};
+  const s2={id:uid(),title:'Camino al puerto',artist:'Ejemplo',key:'Re',secs:4,notes:'',
+    lyrics:'Por el camino al puerto\nva cantando el corazón\nlleva una maleta llena\nde recuerdos y canción\n\nY si me preguntan dónde\nvoy con tanta ilusión\nles digo que voy al puerto\na buscar tu corazón'};
+  const s3={id:uid(),title:'Fiesta en la plaza',artist:'Ejemplo',key:'La',secs:3,notes:'Cierre, subir el tempo',
+    lyrics:'Suenan las trompetas\nya empezó la fiesta\ntodo el pueblo canta\nnadie se nos resta\n\nQue lo baile la abuela\nque lo baile el patrón\nque lo baile la plaza\nal ritmo del son'};
+  return {band:'Mi grupo',ui:1,lyr:44,sampleNote:true,songs:[s1,s2,s3],
+    events:[{id:uid(),name:'Boda Hernández',date:localISO(d),time:'20:00',place:'Salón Jardín',notes:'Primer baile: Luna de agosto',setlist:[s1.id,s2.id,s3.id]}]};
+}
+function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&Array.isArray(j.songs))return j}catch(e){}return seed()}
+let S=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('No se pudo guardar aquí. Haz un respaldo en Ajustes.')}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+const song=id=>S.songs.find(s=>s.id===id);
+const ev=id=>S.events.find(e=>e.id===id);
+
+function applyUI(){document.documentElement.style.setProperty('--ui',S.ui);$('#bandName').textContent=S.band||'Repertorio';$('#stage').style.setProperty('--lyr',S.lyr+'px')}
+
+let tab='events',sub=null;
+function go(t,s){tab=t;sub=s??null;render();window.scrollTo(0,0)}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  const v=$('#view');
+  if(tab==='events')v.innerHTML=sub?eventView(ev(sub)):eventsView();
+  else if(tab==='songs')v.innerHTML=sub!==null?songForm(sub==='new'?null:song(sub)):songsView();
+  else v.innerHTML=settingsView();
+}
+
+function dparts(e){const d=new Date((e.date||localISO(new Date()))+'T12:00');
+  return {day:d.getDate(),mon:d.toLocaleDateString('es-MX',{month:'short'}).replace('.',''),wd:d.toLocaleDateString('es-MX',{weekday:'long'})}}
+function evCard(e){const p=dparts(e);const n=e.setlist.length;
+  return `<li class="card tap" data-open-ev="${esc(e.id)}"><div class="date"><b>${p.day}</b><span>${esc(p.mon)}</span></div>
+  <div class="sp"><div class="ttl">${esc(e.name||'Evento sin nombre')}</div>
+  <div class="sub">${esc(p.wd)}${e.time?' · '+esc(e.time):''}${e.place?' · '+esc(e.place):''}</div>
+  <div class="sub">${n} ${n===1?'canción':'canciones'}</div></div></li>`}
+function eventsView(){
+  const today=localISO(new Date());
+  const up=S.events.filter(e=>(e.date||'')>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const past=S.events.filter(e=>(e.date||'')<today).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="row"><h2 class="sp">Próximos eventos</h2><button class="pri" data-act="newEv">+ Nuevo evento</button></div>
+  ${up.length?`<ul class="list">${up.map(evCard).join('')}</ul>`:'<div class="empty">No tienes eventos próximos.<br>Toca “Nuevo evento” para agendar uno.</div>'}
+  ${past.length?`<h3>Eventos pasados</h3><ul class="list">${past.map(evCard).join('')}</ul>`:''}
+  ${S.sampleNote?'<p class="sample">El evento y las canciones de muestra son de ejemplo; bórralos cuando agregues los tuyos.</p>':''}`}
+function eventView(e){
+  if(!e)return eventsView();
+  const rows=e.setlist.map((id,i)=>{const s=song(id);if(!s)return '';
+    return `<li class="card set"><span class="num">${i+1}</span><div class="sp tap" style="cursor:pointer" data-play="${i}">
+    <div class="ttl">${esc(s.title)}</div><div class="sub">${s.key?'Tono '+esc(s.key):''}${s.notes?' · '+esc(s.notes):''}</div></div>
+    <div class="acts"><button class="ico ghost" data-mv="${i},-1" aria-label="Subir">▲</button><button class="ico ghost" data-mv="${i},1" aria-label="Bajar">▼</button>
+    <button class="ico ghost" data-rm="${i}" aria-label="Quitar">✕</button></div></li>`}).join('');
+  return `<div class="row"><button class="ghost" data-act="back">← Eventos</button><span class="sp"></span>
+  <button class="ghost" data-act="dupEv">Duplicar</button><button class="ghost" data-act="delEv">Borrar</button></div>
+  <label for="f-name">Nombre del evento</label><input id="f-name" data-ef="name" value="${esc(e.name)}" placeholder="Ej. Boda, XV años, bar…">
+  <div class="grid2"><div><label for="f-date">Fecha</label><input id="f-date" type="date" data-ef="date" value="${esc(e.date)}"></div>
+  <div><label for="f-time">Hora</label><input id="f-time" type="time" data-ef="time" value="${esc(e.time)}"></div></div>
+  <label for="f-place">Lugar</label><input id="f-place" data-ef="place" value="${esc(e.place)}">
+  <label for="f-notes">Notas</label><input id="f-notes" data-ef="notes" value="${esc(e.notes)}" placeholder="Contacto, vestimenta, horario de prueba…">
+  <div class="row" style="margin:1.6rem 0 .7rem"><h2 class="sp" style="margin:0">Repertorio (${e.setlist.length})</h2>
+  <button class="ghost" data-act="pick">+ Agregar canciones</button></div>
+  ${rows?`<ul class="list">${rows}</ul><p style="margin-top:1rem"><button class="pri" data-play="0" style="width:100%;min-height:3.4rem">▶ Tocar desde la primera</button></p>`
+   :'<div class="empty">Aún no hay canciones en este evento.</div>'}`}
+
+function picker(e){
+  const d=$('#dlg');
+  const list=q=>S.songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q.toLowerCase()))
+    .sort((a,b)=>a.title.localeCompare(b.title)).map(s=>{const n=e.setlist.filter(x=>x===s.id).length;
+    return `<li class="card"><div class="sp"><div class="ttl">${esc(s.title)}</div><div class="sub">${esc(s.artist||'')}${s.key?' · Tono '+esc(s.key):''}</div></div>
+    <button class="${n?'ghost':'pri'}" data-add="${esc(s.id)}">${n?'✓ Otra vez':'Agregar'}</button></li>`}).join('')||'<div class="empty">No hay canciones con ese nombre.</div>';
+  d.innerHTML=`<div class="row"><h2 class="sp" style="margin:0">Agregar canciones</h2><button data-close>Listo</button></div>
+  <input id="pq" placeholder="Buscar canción…" style="margin:.8rem 0"><ul class="list" id="pl">${list('')}</ul>`;
+  d.showModal();
+  d.oninput=()=>{$('#pl').innerHTML=list($('#pq').value)};
+  d.onclick=x=>{const a=x.target.closest('[data-add]');
+    if(a){e.setlist.push(a.dataset.add);save();$('#pl').innerHTML=list($('#pq').value);toast('Agregada al repertorio')}
+    if(x.target.closest('[data-close]')||x.target===d){d.close();render()}};
+}
+function ask(msg,ok,fn){const d=$('#dlg');
+  d.innerHTML=`<p style="font-size:1.15rem;margin-top:0">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="ghost" data-no>Cancelar</button><button class="pri" data-yes>${esc(ok)}</button></div>`;
+  d.oninput=null;d.onclick=x=>{if(x.target.closest('[data-yes]')){d.close();fn()}else if(x.target.closest('[data-no]')||x.target===d)d.close()};d.showModal()}
+
+function songsView(){
+  return `<div class="row"><h2 class="sp">Canciones (${S.songs.length})</h2><button class="pri" data-act="newSong">+ Nueva canción</button></div>
+  <input id="sq" placeholder="Buscar por título o artista…" style="margin-bottom:.9rem">
+  <ul class="list" id="slist">${songRows('')}</ul>`}
+function songRows(q){
+  const r=S.songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.title.localeCompare(b.title));
+  return r.map(s=>`<li class="card"><div class="sp tap" style="cursor:pointer" data-edit="${esc(s.id)}"><div class="ttl">${esc(s.title)}</div>
+  <div class="sub">${esc(s.artist||'')}${s.key?' · Tono '+esc(s.key):''}</div></div>
+  <button class="ghost" data-solo="${esc(s.id)}">▶ Ver letra</button></li>`).join('')||'<div class="empty">No hay canciones todavía.</div>'}
+function songForm(s){
+  s=s||{title:'',artist:'',key:'',notes:'',lyrics:'',secs:4};
+  return `<div class="row"><button class="ghost" data-act="backSongs">← Canciones</button></div>
+  <h2 style="margin-top:1rem">${s.id?'Editar canción':'Nueva canción'}</h2>
+  <form id="sf"><label for="t">Título</label><input id="t" name="title" required value="${esc(s.title)}">
+  <div class="grid2"><div><label for="a">Artista</label><input id="a" name="artist" value="${esc(s.artist)}"></div>
+  <div><label for="k">Tono</label><input id="k" name="key" value="${esc(s.key)}" placeholder="Ej. Sol, La menor"></div></div>
+  <label for="n">Notas para el grupo</label><input id="n" name="notes" value="${esc(s.notes)}">
+  <label for="l">Letra</label><p class="hint">Una línea por renglón. Deja un renglón vacío entre estrofas.</p>
+  <textarea id="l" name="lyrics">${esc(s.lyrics)}</textarea>
+  <label for="sec">Segundos por línea en modo Auto</label><input id="sec" name="secs" type="number" min="1" max="30" step="0.5" value="${esc(s.secs||4)}">
+  ${s.times?'<p class="hint">Esta canción tiene tiempos grabados; el modo Auto los usa.</p>':''}
+  <div class="row" style="margin-top:1.3rem"><button class="pri" type="submit" style="flex:1">Guardar</button>
+  ${s.id?`<button type="button" class="ghost" data-delsong="${esc(s.id)}">Borrar</button>`:''}</div></form>`}
+
+function settingsView(){
+  return `<h2>Ajustes</h2>
+  <label for="bn">Nombre del grupo</label><input id="bn" value="${esc(S.band)}">
+  <label>Tamaño de toda la app</label><div class="row"><button class="ico" data-ui="-1">A−</button><b style="min-width:4rem;text-align:center">${Math.round(S.ui*100)}%</b><button class="ico" data-ui="1">A+</button></div>
+  <label>Tamaño de la letra en escenario</label><div class="row"><button class="ico" data-ly="-4">A−</button><b style="min-width:4rem;text-align:center">${S.lyr}px</b><button class="ico" data-ly="4">A+</button></div>
+  <h3>Respaldo y compartir con el grupo</h3>
+  <p class="hint">Todo se guarda en este dispositivo y funciona sin internet. Haz respaldos seguido y compártelos con tus compañeros para que tengan el mismo repertorio.</p>
+  <div class="row"><button class="pri" data-act="export">Descargar respaldo</button><button class="ghost" data-act="copy">Copiar respaldo</button></div>
+  <label for="imf">Cargar respaldo desde archivo</label><input id="imf" type="file" accept=".json,application/json">
+  <label for="imt">…o pega aquí el texto del respaldo</label><textarea id="imt" style="min-height:6rem"></textarea>
+  <div class="row" style="margin-top:.6rem"><button class="ghost" data-act="import">Importar texto pegado</button></div>
+  <h3>Datos de ejemplo</h3><button class="ghost" data-act="clear">Borrar todo y empezar de cero</button>`}
+function backupText(){return JSON.stringify(S,null,1)}
+function importData(txt){let j;try{j=JSON.parse(txt)}catch(e){toast('Ese respaldo no es válido');return}
+  if(!j||!Array.isArray(j.songs)||!Array.isArray(j.events)){toast('Ese respaldo no es válido');return}
+  ask(`Esto reemplaza tu repertorio actual por el del respaldo (${j.songs.length} canciones, ${j.events.length} eventos). ¿Continuar?`,'Importar',()=>{
+    S=Object.assign({ui:1,lyr:44,band:'Mi grupo'},j);S.sampleNote=false;save();applyUI();go('events');toast('Respaldo cargado')})}
+
+$('nav').onclick=x=>{const b=x.target.closest('[data-tab]');if(b)go(b.dataset.tab)};
+const V=$('#view');
+V.addEventListener('click',x=>{
+  const t=x.target.closest('[data-act],[data-open-ev],[data-play],[data-mv],[data-rm],[data-edit],[data-solo],[data-delsong],[data-ui],[data-ly]');if(!t)return;
+  const d=t.dataset,e=ev(sub);
+  if(d.openEv)return go('events',d.openEv);
+  if(d.play!==undefined)return openStage(e.setlist.slice(),+d.play,e.name);
+  if(d.mv){const[i,dir]=d.mv.split(',').map(Number),j=i+dir;if(j<0||j>=e.setlist.length)return;[e.setlist[i],e.setlist[j]]=[e.setlist[j],e.setlist[i]];save();return render()}
+  if(d.rm!==undefined){e.setlist.splice(+d.rm,1);save();return render()}
+  if(d.edit)return go('songs',d.edit);
+  if(d.solo)return openStage([d.solo],0,'');
+  if(d.delsong)return ask('¿Borrar esta canción? También se quitará de los eventos.','Borrar',()=>{
+    S.songs=S.songs.filter(s=>s.id!==d.delsong);S.events.forEach(v=>v.setlist=v.setlist.filter(i=>i!==d.delsong));save();go('songs');toast('Canción borrada')});
+  if(d.ui){S.ui=Math.min(1.8,Math.max(.8,Math.round((S.ui+d.ui*.1)*10)/10));save();applyUI();return render()}
+  if(d.ly){S.lyr=Math.min(140,Math.max(20,S.lyr+ +d.ly));save();applyUI();return render()}
+  switch(d.act){
+    case 'newEv':{const n={id:uid(),name:'',date:localISO(new Date()),time:'',place:'',notes:'',setlist:[]};S.events.push(n);save();go('events',n.id);setTimeout(()=>$('#f-name')?.focus(),50);break}
+    case 'back':go('events');break;
+    case 'dupEv':{const n={...e,id:uid(),name:e.name+' (copia)',setlist:e.setlist.slice()};S.events.push(n);save();go('events',n.id);toast('Evento duplicado con su repertorio');break}
+    case 'delEv':ask('¿Borrar este evento? Las canciones no se borran.','Borrar',()=>{S.events=S.events.filter(v=>v.id!==e.id);save();go('events');toast('Evento borrado')});break;
+    case 'pick':picker(e);break;
+    case 'newSong':go('songs','new');break;
+    case 'backSongs':go('songs');break;
+    case 'export':{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));
+      a.download='repertorio-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Respaldo descargado')}catch(er){toast('Usa “Copiar respaldo”')}break}
+    case 'copy':navigator.clipboard.writeText(backupText()).then(()=>toast('Respaldo copiado. Pégalo en un mensaje o nota.'),()=>{$('#imt').value=backupText();toast('Cópialo del cuadro de texto')});break;
+    case 'import':importData($('#imt').value);break;
+    case 'clear':ask('¿Borrar TODAS las canciones y eventos? Haz un respaldo antes si lo necesitas.','Borrar todo',()=>{S={band:S.band,ui:S.ui,lyr:S.lyr,songs:[],events:[],sampleNote:false};save();go('events')});break;
+  }
+});
+V.addEventListener('input',x=>{
+  const f=x.target.dataset.ef;if(f){const e=ev(sub);e[f]=x.target.value;save();return}
+  if(x.target.id==='sq')$('#slist').innerHTML=songRows(x.target.value);
+  if(x.target.id==='bn'){S.band=x.target.value;save();applyUI()}
+});
+V.addEventListener('change',x=>{if(x.target.id==='imf'&&x.target.files[0]){x.target.files[0].text().then(importData)}});
+V.addEventListener('submit',x=>{if(x.target.id!=='sf')return;x.preventDefault();
+  const fd=Object.fromEntries(new FormData(x.target));fd.secs=Math.max(1,+fd.secs||4);
+  let s=sub==='new'?null:song(sub);
+  if(s){if(s.lyrics!==fd.lyrics)delete s.times;Object.assign(s,fd)}else{s={id:uid(),...fd};S.songs.push(s)}
+  S.sampleNote=S.sampleNote&&S.songs.length<=3;save();go('songs');toast('Canción guardada')});
+
+let P=null,wl=null;
+async function lockScreen(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+function openStage(list,i,evName){P={list,i,evName,line:0,n:0,auto:false,timer:0,rec:null};$('#stage').classList.add('open');document.body.style.overflow='hidden';lockScreen();loadSong()}
+function closeStage(){stopAuto();P=null;$('#stage').classList.remove('open');document.body.style.overflow='';try{wl&&wl.release()}catch(e){}wl=null}
+function cur(){return song(P.list[P.i])}
+function loadSong(){
+  stopAuto();P.rec=null;$('#recHint').style.display='none';$('#sRec').classList.remove('rec');
+  const s=cur();if(!s){closeStage();return}
+  let n=0;$('#lyr').innerHTML=(s.lyrics||'(Sin letra)').split('\n').map(l=>l.trim()?`<p data-i="${n++}">${esc(l)}</p>`:'<p class="gap"></p>').join('');
+  P.n=n;$('#lyr').scrollTop=0;
+  $('#sTitle').textContent=s.title;
+  $('#sMeta').textContent=[P.list.length>1?`${P.i+1} de ${P.list.length}`:'',s.key?'Tono '+s.key:'',s.notes||''].filter(Boolean).join(' · ');
+  const nx=song(P.list[P.i+1]);$('#nextUp').textContent=nx?'Sigue: '+nx.title:(P.list.length>1?'Última canción del evento':'');
+  $('#sPrevSong').disabled=P.i===0;$('#sNextSong').disabled=P.i>=P.list.length-1;
+  setLine(0,true);updAuto();
+}
+function setLine(k,instant){
+  if(!P||!P.n)return;P.line=Math.max(0,Math.min(P.n-1,k));
+  document.querySelectorAll('#lyr p[data-i]').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('cur',i===P.line);p.classList.toggle('past',i<P.line)});
+  const el=$(`#lyr p[data-i="${P.line}"]`);el&&el.scrollIntoView({block:'center',behavior:instant?'auto':'smooth'});
+}
+function next(){
+  if(!P)return;
+  if(P.rec){if(P.line<P.n-1){setLine(P.line+1);P.rec.push(performance.now()-P.rec.t0)}
+    else{const s=cur();s.times=P.rec.slice();P.rec=null;save();$('#recHint').style.display='none';$('#sRec').classList.remove('rec');toast('Tiempos guardados. Usa ▶ Auto.')}return}
+  if(P.line<P.n-1)setLine(P.line+1);else if(P.i<P.list.length-1){P.i++;loadSong()}
+}
+function prev(){if(P&&!P.rec)setLine(P.line-1)}
+function stopAuto(){if(P){P.auto=false;clearTimeout(P.timer)}}
+function tick(){clearTimeout(P.timer);if(!P.auto)return;const s=cur();
+  const d=(s.times&&s.times.length===P.n)?s.times[P.line+1]-s.times[P.line]:s.secs*1000;
+  if(P.line>=P.n-1){P.auto=false;updAuto();return}
+  P.timer=setTimeout(()=>{if(!P||!P.auto)return;setLine(P.line+1);tick()},Math.max(300,d))}
+function updAuto(){const s=cur();$('#sAuto').classList.toggle('on',P.auto);$('#sAuto').textContent=P.auto?'⏸ Pausa':'▶ Auto';
+  const timed=s&&s.times&&s.times.length===P.n;$('#sSlow').hidden=$('#sFast').hidden=!!timed}
+function speed(f){const s=cur();if(s.times&&s.times.length===P.n)return;s.secs=Math.min(30,Math.max(1,Math.round((s.secs+f)*2)/2));save();toast(s.secs+' segundos por línea')}
+function size(d){S.lyr=Math.min(140,Math.max(20,S.lyr+d));save();applyUI();setLine(P.line,true)}
+
+$('#lyr').onclick=()=>next();
+$('#sDown').onclick=next;$('#sUp').onclick=prev;
+$('#sClose').onclick=closeStage;
+$('#sPlus').onclick=()=>size(4);$('#sMinus').onclick=()=>size(-4);
+$('#sSlow').onclick=()=>speed(.5);$('#sFast').onclick=()=>speed(-.5);
+$('#sPrevSong').onclick=()=>{if(P.i>0){P.i--;loadSong()}};
+$('#sNextSong').onclick=()=>{if(P.i<P.list.length-1){P.i++;loadSong()}};
+$('#sAuto').onclick=()=>{if(P.rec)return;P.auto=!P.auto;if(P.auto&&P.line>=P.n-1)setLine(0);updAuto();tick()};
+$('#sRec').onclick=()=>{
+  if(P.rec){P.rec=null;$('#recHint').style.display='none';$('#sRec').classList.remove('rec');toast('Grabación cancelada');return}
+  stopAuto();updAuto();setLine(0,true);P.rec=[0];P.rec.t0=performance.now();
+  $('#recHint').style.display='block';$('#sRec').classList.add('rec');toast('Empieza la canción. Toca en cada línea nueva.')};
+document.addEventListener('keydown',x=>{
+  if(!P)return;
+  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(x.key)){x.preventDefault();next()}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(x.key)){x.preventDefault();prev()}
+  else if(x.key==='Escape')closeStage();
+  else if(x.key==='+'||x.key==='=')size(4);else if(x.key==='-')size(-4);
+});
+document.addEventListener('visibilitychange',()=>{if(P&&document.visibilityState==='visible')lockScreen()});
+
+applyUI();render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
