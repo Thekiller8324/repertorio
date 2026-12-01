@@ -1,0 +1,447 @@
+{
+ "band": "Proyecto Distinto",
+ "songs": [
+  {
+   "id": "pd01",
+   "title": "Pero Se Fue",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd02",
+   "title": "Hasta Tu Corazón",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd03",
+   "title": "Llegó El Amor",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd04",
+   "title": "Te Voy A Amar",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd05",
+   "title": "No Podemos Continuar",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd06",
+   "title": "Cho Cho Tren",
+   "artist": "",
+   "key": "",
+   "notes": "Grupo pesado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd07",
+   "title": "Llórame, Mujer",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias texanas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd08",
+   "title": "La Paloma",
+   "artist": "Los Mier",
+   "key": "",
+   "notes": "Cumbias texanas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd09",
+   "title": "Yolanda",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias texanas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd10",
+   "title": "Tu Cárcel",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias · versión norteño/tejano",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd11",
+   "title": "La Flechita",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd12",
+   "title": "El Meneito",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd13",
+   "title": "Chiquilla Cariñosa",
+   "artist": "",
+   "key": "",
+   "notes": "Cumbias",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd14",
+   "title": "Anoche",
+   "artist": "",
+   "key": "",
+   "notes": "Norteñas · Traileros",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd15",
+   "title": "Abeja Reina",
+   "artist": "",
+   "key": "",
+   "notes": "Norteñas · Traileros",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd16",
+   "title": "Mix de Huapangos",
+   "artist": "",
+   "key": "",
+   "notes": "Huapangos",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd17",
+   "title": "Polka",
+   "artist": "",
+   "key": "",
+   "notes": "Huapangos",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd18",
+   "title": "Para Que Te Vas",
+   "artist": "Salomón Robles",
+   "key": "",
+   "notes": "Cumbias · Salomón Robles",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd19",
+   "title": "Mi Mundo Eres Tú",
+   "artist": "Salomón Robles",
+   "key": "",
+   "notes": "Cumbias · Salomón Robles",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd20",
+   "title": "Te Regalaré",
+   "artist": "Salomón Robles",
+   "key": "",
+   "notes": "Cumbias · Salomón Robles",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd21",
+   "title": "Enamorada De Ti",
+   "artist": "Salomón Robles",
+   "key": "",
+   "notes": "Cumbias · Salomón Robles",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd22",
+   "title": "Niña Mía",
+   "artist": "",
+   "key": "",
+   "notes": "Norteñas · Bravas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd23",
+   "title": "El Disgusto",
+   "artist": "",
+   "key": "",
+   "notes": "Norteñas · Bravas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd24",
+   "title": "Chaparra De Mi Amor",
+   "artist": "",
+   "key": "",
+   "notes": "Norteñas · Bravas",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd25",
+   "title": "Huapangos Mix",
+   "artist": "",
+   "key": "",
+   "notes": "Final primer set",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd26",
+   "title": "Amiga Mía",
+   "artist": "Grupo Azteca",
+   "key": "",
+   "notes": "Música inmortal de teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd27",
+   "title": "Reflexiona",
+   "artist": "Pegaso",
+   "key": "",
+   "notes": "Música inmortal de teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd28",
+   "title": "Hola Cómo Estás",
+   "artist": "El Pega",
+   "key": "",
+   "notes": "Música inmortal de teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd29",
+   "title": "Volverte A Ver",
+   "artist": "El Zaaz",
+   "key": "",
+   "notes": "Música inmortal de teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd30",
+   "title": "Quiéreme",
+   "artist": "Sonido Master",
+   "key": "",
+   "notes": "Sonido internacional",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd31",
+   "title": "Este Dolor",
+   "artist": "Sonido Master",
+   "key": "",
+   "notes": "Sonido internacional",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd32",
+   "title": "El Último Beso",
+   "artist": "Sonido Master",
+   "key": "",
+   "notes": "Sonido internacional",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd33",
+   "title": "Eres Un Encanto",
+   "artist": "Vaquero",
+   "key": "",
+   "notes": "Acordeón y teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd34",
+   "title": "El Cometa",
+   "artist": "Mix Pepo",
+   "key": "",
+   "notes": "Acordeón y teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd35",
+   "title": "El Colesterol",
+   "artist": "",
+   "key": "",
+   "notes": "Acordeón y teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd36",
+   "title": "La Cobra",
+   "artist": "",
+   "key": "",
+   "notes": "Acordeón y teclado",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd37",
+   "title": "Sergio El Bailador",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd38",
+   "title": "El Pipiripau",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd39",
+   "title": "Llorar Llorar",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd40",
+   "title": "Tiene Espinas",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd41",
+   "title": "La Güera Salomé",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador",
+   "lyrics": "",
+   "secs": 4
+  },
+  {
+   "id": "pd42",
+   "title": "La Negra Ester",
+   "artist": "",
+   "key": "",
+   "notes": "Mix bailador · canción de cierre",
+   "lyrics": "",
+   "secs": 4
+  }
+ ],
+ "events": [
+  {
+   "id": "pdset1",
+   "name": "Proyecto Distinto · Primer set",
+   "date": "",
+   "time": "",
+   "place": "",
+   "notes": "Repertorio base: duplícalo para cada evento",
+   "setlist": [
+    "pd01",
+    "pd02",
+    "pd03",
+    "pd04",
+    "pd05",
+    "pd06",
+    "pd07",
+    "pd08",
+    "pd09",
+    "pd10",
+    "pd11",
+    "pd12",
+    "pd13",
+    "pd14",
+    "pd15",
+    "pd16",
+    "pd17",
+    "pd18",
+    "pd19",
+    "pd20",
+    "pd21",
+    "pd22",
+    "pd23",
+    "pd24",
+    "pd25"
+   ]
+  },
+  {
+   "id": "pdset2",
+   "name": "Proyecto Distinto · Segundo set",
+   "date": "",
+   "time": "",
+   "place": "",
+   "notes": "Repertorio base: duplícalo para cada evento",
+   "setlist": [
+    "pd26",
+    "pd27",
+    "pd28",
+    "pd29",
+    "pd30",
+    "pd31",
+    "pd32",
+    "pd33",
+    "pd34",
+    "pd35",
+    "pd36",
+    "pd37",
+    "pd38",
+    "pd39",
+    "pd40",
+    "pd41",
+    "pd42"
+   ]
+  }
+ ]
+}

@@ -130,7 +130,8 @@ function seed(){
   return {band:'Mi grupo',ui:1,lyr:44,sampleNote:true,songs:[s1,s2,s3],
     events:[{id:uid(),name:'Boda Hernández',date:localISO(d),time:'20:00',place:'Salón Jardín',notes:'Primer baile: Luna de agosto',setlist:[s1.id,s2.id,s3.id]}]};
 }
-function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&Array.isArray(j.songs))return j}catch(e){}return seed()}
+let FRESH=false;
+function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&Array.isArray(j.songs))return j}catch(e){}FRESH=true;return seed()}
 let S=load();
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('No se pudo guardar aquí. Haz un respaldo en Ajustes.')}}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -149,7 +150,7 @@ function render(){
   else v.innerHTML=settingsView();
 }
 
-function dparts(e){const d=new Date((e.date||localISO(new Date()))+'T12:00');
+function dparts(e){if(!e.date)return {day:'♪',mon:'set',wd:'Sin fecha'};const d=new Date((e.date||localISO(new Date()))+'T12:00');
   return {day:d.getDate(),mon:d.toLocaleDateString('es-MX',{month:'short'}).replace('.',''),wd:d.toLocaleDateString('es-MX',{weekday:'long'})}}
 function evCard(e){const p=dparts(e);const n=e.setlist.length;
   return `<li class="card tap" data-open-ev="${esc(e.id)}"><div class="date"><b>${p.day}</b><span>${esc(p.mon)}</span></div>
@@ -158,10 +159,12 @@ function evCard(e){const p=dparts(e);const n=e.setlist.length;
   <div class="sub">${n} ${n===1?'canción':'canciones'}</div></div></li>`}
 function eventsView(){
   const today=localISO(new Date());
-  const up=S.events.filter(e=>(e.date||'')>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  const past=S.events.filter(e=>(e.date||'')<today).sort((a,b)=>b.date.localeCompare(a.date));
+  const nod=S.events.filter(e=>!e.date);
+  const up=S.events.filter(e=>e.date&&e.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const past=S.events.filter(e=>e.date&&e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
   return `<div class="row"><h2 class="sp">Próximos eventos</h2><button class="pri" data-act="newEv">+ Nuevo evento</button></div>
   ${up.length?`<ul class="list">${up.map(evCard).join('')}</ul>`:'<div class="empty">No tienes eventos próximos.<br>Toca “Nuevo evento” para agendar uno.</div>'}
+  ${nod.length?`<h3>Repertorios base (sin fecha)</h3><ul class="list">${nod.map(evCard).join('')}</ul>`:''}
   ${past.length?`<h3>Eventos pasados</h3><ul class="list">${past.map(evCard).join('')}</ul>`:''}
   ${S.sampleNote?'<p class="sample">El evento y las canciones de muestra son de ejemplo; bórralos cuando agregues los tuyos.</p>':''}`}
 function eventView(e){
@@ -230,6 +233,9 @@ function settingsView(){
   <label for="bn">Nombre del grupo</label><input id="bn" value="${esc(S.band)}">
   <label>Tamaño de toda la app</label><div class="row"><button class="ico" data-ui="-1">A−</button><b style="min-width:4rem;text-align:center">${Math.round(S.ui*100)}%</b><button class="ico" data-ui="1">A+</button></div>
   <label>Tamaño de la letra en escenario</label><div class="row"><button class="ico" data-ly="-4">A−</button><b style="min-width:4rem;text-align:center">${S.lyr}px</b><button class="ico" data-ly="4">A+</button></div>
+  <h3>Repertorio del grupo</h3>
+  <p class="hint">Carga las canciones y sets que están guardados en la página del grupo. No borra lo que ya tienes.</p>
+  <button class="pri" data-act="group">Cargar repertorio del grupo</button>
   <h3>Respaldo y compartir con el grupo</h3>
   <p class="hint">Todo se guarda en este dispositivo y funciona sin internet. Haz respaldos seguido y compártelos con tus compañeros para que tengan el mismo repertorio.</p>
   <div class="row"><button class="pri" data-act="export">Descargar respaldo</button><button class="ghost" data-act="copy">Copiar respaldo</button></div>
@@ -237,6 +243,20 @@ function settingsView(){
   <label for="imt">…o pega aquí el texto del respaldo</label><textarea id="imt" style="min-height:6rem"></textarea>
   <div class="row" style="margin-top:.6rem"><button class="ghost" data-act="import">Importar texto pegado</button></div>
   <h3>Datos de ejemplo</h3><button class="ghost" data-act="clear">Borrar todo y empezar de cero</button>`}
+const skey=s=>(s.title+'|'+(s.artist||'')).toLowerCase().trim();
+function loadGroup(silent){
+  fetch('repertorio.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(g=>{
+    if(!g||!Array.isArray(g.songs))throw 0;
+    if(FRESH){S={band:g.band||S.band,ui:S.ui,lyr:S.lyr,songs:[],events:[],sampleNote:false};FRESH=false}
+    const map={};let add=0;
+    g.songs.forEach(gs=>{let s=S.songs.find(x=>x.id===gs.id||skey(x)===skey(gs));
+      if(s){for(const k of ['artist','key','notes','lyrics'])if(!s[k]&&gs[k])s[k]=gs[k]}else{s={...gs};S.songs.push(s);add++}
+      map[gs.id]=s.id});
+    (g.events||[]).forEach(ge=>{const sl=ge.setlist.map(i=>map[i]).filter(Boolean);let e=S.events.find(x=>x.id===ge.id||x.name===ge.name);
+      if(e)e.setlist=sl;else S.events.push({...ge,setlist:sl})});
+    if(g.band&&(!S.band||S.band==='Mi grupo'))S.band=g.band;
+    S.sampleNote=false;save();applyUI();render();toast(add?`Listo: ${add} canciones nuevas`:'Repertorio del grupo actualizado');
+  }).catch(()=>{if(!silent)toast('No se pudo cargar el repertorio del grupo')})}
 function backupText(){return JSON.stringify(S,null,1)}
 function importData(txt){let j;try{j=JSON.parse(txt)}catch(e){toast('Ese respaldo no es válido');return}
   if(!j||!Array.isArray(j.songs)||!Array.isArray(j.events)){toast('Ese respaldo no es válido');return}
@@ -270,6 +290,7 @@ V.addEventListener('click',x=>{
       a.download='repertorio-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Respaldo descargado')}catch(er){toast('Usa “Copiar respaldo”')}break}
     case 'copy':navigator.clipboard.writeText(backupText()).then(()=>toast('Respaldo copiado. Pégalo en un mensaje o nota.'),()=>{$('#imt').value=backupText();toast('Cópialo del cuadro de texto')});break;
     case 'import':importData($('#imt').value);break;
+    case 'group':loadGroup(false);break;
     case 'clear':ask('¿Borrar TODAS las canciones y eventos? Haz un respaldo antes si lo necesitas.','Borrar todo',()=>{S={band:S.band,ui:S.ui,lyr:S.lyr,songs:[],events:[],sampleNote:false};save();go('events')});break;
   }
 });
@@ -345,6 +366,7 @@ document.addEventListener('keydown',x=>{
 document.addEventListener('visibilitychange',()=>{if(P&&document.visibilityState==='visible')lockScreen()});
 
 applyUI();render();
+if(FRESH)loadGroup(true);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
